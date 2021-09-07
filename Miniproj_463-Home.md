@@ -1,5 +1,3 @@
-# Miniproj_463
-
 Miniproj_463 is a project exploring REST API.
 
 The API used here is FoodData Central API from [FDC](https://fdc.nal.usda.gov/index.html).
