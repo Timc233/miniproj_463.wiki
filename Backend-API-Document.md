@@ -10,7 +10,7 @@
 
 |No|Name|Data Type|IsRequired|Sample|Description|Note|
 |---|---|---|---|---|---|---|
-|1|barCode|String|Yes|894700010069|Barcode of food||
+|1|barcode|String|Yes|894700010069|Barcode of food||
 
 **Result:**
 
