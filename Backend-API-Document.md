@@ -277,3 +277,76 @@ Data Type: JSON
     }
 }
 ```
+
+
+## User Registration
+
+**Description:** Sign up user to the system
+
+**Address:** localhost:port/user/add
+
+**Request Type:** POST
+
+**API Parameters:**
+
+|No|Name|Data Type|IsRequired|Sample|Description|Note|
+|---|---|---|---|---|---|---|
+|1|userEmail|String|Yes|test@gmail.com|User email||
+|2|userName|String|Yes|test123|User name||
+|3|password|String|Yes|password|User password|
+
+**Result:**
+
+Data Type: JSON
+
+|No|Name|Data Type|IsRequired|Sample|Description|Note|
+|---|---|---|---|---|---|---|
+|1|responseCode|Integer|Yes|200|Http response status code||
+|2|message|String|Yes|Request success|Information related to the response||
+|3|Data|String|Yes|Data|User registration success||
+
+**Result Sample:**
+```
+{
+    "responseCode": 200,
+    "message": "Request success",
+    "data": "User registration success"
+}
+```
+
+## User Login
+
+**Description:** Sign user into the system
+
+**Address:** localhost:port/user/login
+
+**Request Type:** POST
+
+**API Parameters:**
+
+|No|Name|Data Type|IsRequired|Sample|Description|Note|
+|---|---|---|---|---|---|---|
+|1|userEmail|String|Yes|test@gmail.com|User email||
+|2|password|String|Yes|password|User password|
+
+**Result:**
+
+Data Type: JSON
+
+|No|Name|Data Type|IsRequired|Sample|Description|Note|
+|---|---|---|---|---|---|---|
+|1|responseCode|Integer|Yes|200|Http response status code||
+|2|message|String|Yes|Request success|Information related to the response||
+|3|Data|JsonObject|Yes|Data|||
+|3.1|userId|Integer|Yes|1|User ID||
+
+**Result Sample:**
+```
+{
+    "responseCode": 200,
+    "message": "Request success",
+    "data": {
+        "userId": 1
+    }
+}
+```
