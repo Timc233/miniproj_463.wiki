@@ -53,6 +53,7 @@ Data Type: JSON
 |2|foodIndex|String|Yes|894700010069|Barcode or FDC ID of food||
 |3|recipeId|String|No|1|Recipe ID by user|If vacant, assign new recipe ID by default|
 |4|recipeDescription|String|Yes|Morning Recipe|Text description of each recipe||
+|5|amount|Double|Yes|200|Amount of food in food serving unit||
 
 **Result:**
 
@@ -102,10 +103,13 @@ Data Type: JSON
 |3.1|Recipe|List|Yes||List of recipes|List in ascending order by recipe ID|
 |3.1.1|recipeId|Integer|Yes|1|Recipe ID||
 |3.1.2|recipeDescription|String|Yes|Morning Recipe|Text description to the recipe||
-|3.1.3|foods|List|Yes||List of foods||
-|3.1.3.1|foodName|String|Yes|NON-FAT GREEK YOGURT WITH PEACH ON THE BOTTOM, PEACH|Food name||
-|3.1.3.2|caloriePerServing|Double|Yes|80.0|Energy per serving in calories||
-|3.1.3.3|amountInServing|Double|Yes||Amount of food in terms of serving|Currently unable to obtain, this is a placeholder|
+|3.1.3|totalCalories|Double|Yes|33333333333333|Total calories of this recipe
+|3.1.4|foods|List|Yes||List of foods||
+|3.1.4.1|foodName|String|Yes|NON-FAT GREEK YOGURT WITH PEACH ON THE BOTTOM, PEACH|Food name||
+|3.1.4.2|caloriePerServing|Double|Yes|80.0|Energy per serving in calories||
+|3.1.4.3|servingSize|Double|Yes|150.0|Serving size of the food||
+|3.1.4.4|servingSizeUnit|String|Yes|g|Unit to measure the serving size||
+|3.1.4.5|amount|Double|Yes||Amount of food ||
 
 **Result Sample:**
 ```
@@ -116,49 +120,160 @@ Data Type: JSON
         {
             "recipeId": 1,
             "recipeDescription": "Morning",
-            "totalCalories": null,
+            "totalCalories": 101.33333333333333,
             "foods": [
                 {
                     "foodName": "NON-FAT GREEK YOGURT WITH PEACH ON THE BOTTOM, PEACH",
                     "caloriePerServing": 80.0,
-                    "amountInServing": null
+                    "servingSize": 150.0,
+                    "servingSizeUnit": "g",
+                    "amount": 100.0
                 },
                 {
                     "foodName": "NON-FAT GREEK YOGURT WITH PEACH ON THE BOTTOM, PEACH",
                     "caloriePerServing": 80.0,
-                    "amountInServing": null
+                    "servingSize": 150.0,
+                    "servingSizeUnit": "g",
+                    "amount": 90.0
                 }
             ]
         },
         {
             "recipeId": 2,
             "recipeDescription": "Evening",
-            "totalCalories": null,
+            "totalCalories": 739.8064516129032,
             "foods": [
                 {
                     "foodName": "NON-FAT GREEK YOGURT WITH PEACH ON THE BOTTOM, PEACH",
                     "caloriePerServing": 80.0,
-                    "amountInServing": null
+                    "servingSize": 150.0,
+                    "servingSizeUnit": "g",
+                    "amount": 120.0
                 },
                 {
                     "foodName": "DARK CHOCOLATE SOFT BAKED COOKIES, DARK CHOCOLATE",
                     "caloriePerServing": 419.0,
-                    "amountInServing": null
+                    "servingSize": 31.0,
+                    "servingSizeUnit": "g",
+                    "amount": 50.0
                 }
             ]
         },
         {
             "recipeId": 3,
             "recipeDescription": "Noon",
-            "totalCalories": null,
+            "totalCalories": 80.0,
             "foods": [
                 {
                     "foodName": "NON-FAT GREEK YOGURT WITH PEACH ON THE BOTTOM, PEACH",
                     "caloriePerServing": 80.0,
-                    "amountInServing": null
+                    "servingSize": 150.0,
+                    "servingSizeUnit": "g",
+                    "amount": 150.0
                 }
             ]
         }
     ]
+}
+```
+
+## Food Detail Search
+
+**Description:** Search detail information of food
+
+**Address:** localhost:port/food/searchDetail
+
+**Request Type:** GET
+
+**API Parameters:**
+
+|No|Name|Data Type|IsRequired|Sample|Description|Note|
+|---|---|---|---|---|---|---|
+|1|usefoodIndex|Integer|Yes|1488014|Barcode or FDC ID of food||
+
+
+**Result:**
+
+Data Type: JSON
+
+|No|Name|Data Type|IsRequired|Sample|Description|Note|
+|---|---|---|---|---|---|---|
+|1|responseCode|Integer|Yes|200|Http response status code||
+|2|message|String|Yes|Request success|Information related to the response||
+|3|Data|JSONObject|Yes||Data||
+|3.1|fdcId|Integer|Yes|1488014|FDC ID of food||
+|3.2|foodName|String|Yes|NON-FAT GREEK YOGURT WITH PEACH ON THE BOTTOM, PEACH|Food Name||
+|3.3|servingSize|Double|Yes|150.0|Serving size of the food||
+|3.4|servingSizeUnit|String|Yes|g|Unit to measure the serving size||
+|3.5|nutrients|List|Yes||List of food nutrients||
+|3.5.1|Attribute|String|Yes|cholesterol|Name of the food nutrient||
+|3.5.2|Value|Double|Yes|4.5|Value of the food nutrient in grams per serving size||
+
+
+**Result Sample:**
+```
+{
+    "responseCode": 200,
+    "message": "Request success",
+    "data": {
+        "fdcId": 1488014,
+        "foodName": "NON-FAT GREEK YOGURT WITH PEACH ON THE BOTTOM, PEACH",
+        "servingSize": 150.0,
+        "servingSizeUnit": "g",
+        "nutrients": [
+            {
+                "Attribute": "fat",
+                "Value": 0.0
+            },
+            {
+                "Attribute": "saturatedFat",
+                "Value": 0.0
+            },
+            {
+                "Attribute": "transFat",
+                "Value": 0.0
+            },
+            {
+                "Attribute": "cholesterol",
+                "Value": 4.5
+            },
+            {
+                "Attribute": "sodium",
+                "Value": 49.5
+            },
+            {
+                "Attribute": "carbohydrates",
+                "Value": 16.995
+            },
+            {
+                "Attribute": "fiber",
+                "Value": 1.05
+            },
+            {
+                "Attribute": "sugars",
+                "Value": 15.0
+            },
+            {
+                "Attribute": "protein",
+                "Value": 12.0
+            },
+            {
+                "Attribute": "calcium",
+                "Value": 150.0
+            },
+            {
+                "Attribute": "iron",
+                "Value": 0.0
+            },
+            {
+                "Attribute": "potassium",
+                "Value": 190.5
+            },
+            {
+                "Attribute": "calories",
+                "Value": 120.0
+            }
+        ]
+    }
 }
 ```
