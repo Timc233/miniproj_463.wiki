@@ -278,12 +278,56 @@ Data Type: JSON
 
 ## Food Deletion
 
-~~Under Construction~~
+**Description:** Delete food from user
+
+**Address:** localhost:port/food/deleteFood
+
+**Request Type:** POST
+
+**API Parameters:**
+
+|No|Name|Data Type|IsRequired|Sample|Description|Note|
+|---|---|---|---|---|---|---|
+|1|userId|Integer|Yes|1|User ID number||
+|2|recipeId|Integer|Yes|1|Recipe ID Unique to each food|It's different from an user defined recipe ID|
+
+
+**Result:**
+```
+{
+    "responseCode": 200,
+    "message": "Request success",
+    "data": "Food(2) has been deleted from user(1)"
+}
+```
+
 
 
 
 ## Recipe Deletion
-~~Under Construction~~
+
+**Description:** Delete recipe from user
+
+**Address:** localhost:port/food/deleteRecipe
+
+**Request Type:** POST
+
+**API Parameters:**
+
+|No|Name|Data Type|IsRequired|Sample|Description|Note|
+|---|---|---|---|---|---|---|
+|1|userId|Integer|Yes|1|User ID number||
+|2|userDefinedRecipeId|Integer|Yes|1|Recipe ID defined by user||
+
+
+**Result:**
+```
+{
+    "responseCode": 200,
+    "message": "Request success",
+    "data": "Recipe(2) has been deleted from user(1)"
+}
+```
 
 ## User Registration
 
