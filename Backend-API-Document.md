@@ -37,146 +37,6 @@ Data Type: JSON
 }
 ```
 
-## Recipe Insertion
-
-**Description:** Add food to recipe
-
-**Address:** localhost:port/food/add
-
-**Request Type:** POST
-
-**API Parameters:**
-
-|No|Name|Data Type|IsRequired|Sample|Description|Note|
-|---|---|---|---|---|---|---|
-|1|userId|Integer|Yes|1|User ID number||
-|2|foodIndex|String|Yes|894700010069|Barcode or FDC ID of food||
-|3|recipeId|String|No|1|Recipe ID by user|If vacant, assign new recipe ID by default|
-|4|recipeDescription|String|Yes|Morning Recipe|Text description of each recipe||
-|5|amount|Double|Yes|200|Amount of food in food serving unit||
-
-**Result:**
-
-Data Type: JSON
-
-|No|Name|Data Type|IsRequired|Sample|Description|Note|
-|---|---|---|---|---|---|---|
-|1|responseCode|Integer|Yes|200|Http response status code||
-|2|message|String|Yes|Request success|Information related to the response||
-|3|Data|JSONObject|Yes||Data||
-|3.1|foodName|String|Yes|NON-FAT GREEK YOGURT WITH PEACH ON THE BOTTOM, PEACH|Food Name||
-
-
-**Result Sample:**
-```
-{
-    "responseCode": 200,
-    "message": "Request success",
-    "data": "Food add to recipe successful"
-}
-```
-
-## Search Recipe
-
-**Description:** Search recipe by user ID
-
-**Address:** localhost:port/food/searchRecipe
-
-**Request Type:** POST
-
-**API Parameters:**
-
-|No|Name|Data Type|IsRequired|Sample|Description|Note|
-|---|---|---|---|---|---|---|
-|1|userId|Integer|Yes|1|User ID number||
-
-
-**Result:**
-
-Data Type: JSON
-
-|No|Name|Data Type|IsRequired|Sample|Description|Note|
-|---|---|---|---|---|---|---|
-|1|responseCode|Integer|Yes|200|Http response status code||
-|2|message|String|Yes|Request success|Information related to the response||
-|3|Data|JSONObject|Yes||Data||
-|3.1|Recipe|List|Yes||List of recipes|List in ascending order by recipe ID|
-|3.1.1|recipeId|Integer|Yes|1|Recipe ID||
-|3.1.2|recipeDescription|String|Yes|Morning Recipe|Text description to the recipe||
-|3.1.3|totalCalories|Double|Yes|33333333333333|Total calories of this recipe
-|3.1.4|foods|List|Yes||List of foods||
-|3.1.4.1|foodName|String|Yes|NON-FAT GREEK YOGURT WITH PEACH ON THE BOTTOM, PEACH|Food name||
-|3.1.4.2|caloriePerServing|Double|Yes|80.0|Energy per serving in calories||
-|3.1.4.3|servingSize|Double|Yes|150.0|Serving size of the food||
-|3.1.4.4|servingSizeUnit|String|Yes|g|Unit to measure the serving size||
-|3.1.4.5|amount|Double|Yes||Amount of food ||
-
-**Result Sample:**
-```
-{
-    "responseCode": 200,
-    "message": "Request success",
-    "data": [
-        {
-            "recipeId": 1,
-            "recipeDescription": "Morning",
-            "totalCalories": 101.33333333333333,
-            "foods": [
-                {
-                    "foodName": "NON-FAT GREEK YOGURT WITH PEACH ON THE BOTTOM, PEACH",
-                    "caloriePerServing": 80.0,
-                    "servingSize": 150.0,
-                    "servingSizeUnit": "g",
-                    "amount": 100.0
-                },
-                {
-                    "foodName": "NON-FAT GREEK YOGURT WITH PEACH ON THE BOTTOM, PEACH",
-                    "caloriePerServing": 80.0,
-                    "servingSize": 150.0,
-                    "servingSizeUnit": "g",
-                    "amount": 90.0
-                }
-            ]
-        },
-        {
-            "recipeId": 2,
-            "recipeDescription": "Evening",
-            "totalCalories": 739.8064516129032,
-            "foods": [
-                {
-                    "foodName": "NON-FAT GREEK YOGURT WITH PEACH ON THE BOTTOM, PEACH",
-                    "caloriePerServing": 80.0,
-                    "servingSize": 150.0,
-                    "servingSizeUnit": "g",
-                    "amount": 120.0
-                },
-                {
-                    "foodName": "DARK CHOCOLATE SOFT BAKED COOKIES, DARK CHOCOLATE",
-                    "caloriePerServing": 419.0,
-                    "servingSize": 31.0,
-                    "servingSizeUnit": "g",
-                    "amount": 50.0
-                }
-            ]
-        },
-        {
-            "recipeId": 3,
-            "recipeDescription": "Noon",
-            "totalCalories": 80.0,
-            "foods": [
-                {
-                    "foodName": "NON-FAT GREEK YOGURT WITH PEACH ON THE BOTTOM, PEACH",
-                    "caloriePerServing": 80.0,
-                    "servingSize": 150.0,
-                    "servingSizeUnit": "g",
-                    "amount": 150.0
-                }
-            ]
-        }
-    ]
-}
-```
-
 ## Food Detail Search
 
 **Description:** Search detail information of food
@@ -278,6 +138,152 @@ Data Type: JSON
 }
 ```
 
+## Recipe Insertion
+
+**Description:** Add food to recipe
+
+**Address:** localhost:port/food/add
+
+**Request Type:** POST
+
+**API Parameters:**
+
+|No|Name|Data Type|IsRequired|Sample|Description|Note|
+|---|---|---|---|---|---|---|
+|1|userId|Integer|Yes|1|User ID number||
+|2|foodIndex|String|Yes|894700010069|Barcode or FDC ID of food||
+|3|recipeId|String|No|1|Recipe ID by user|If vacant, assign new recipe ID by default|
+|4|recipeDescription|String|Yes|Morning Recipe|Text description of each recipe||
+|5|amount|Double|Yes|200|Amount of food in food serving unit||
+
+**Result:**
+
+Data Type: JSON
+
+|No|Name|Data Type|IsRequired|Sample|Description|Note|
+|---|---|---|---|---|---|---|
+|1|responseCode|Integer|Yes|200|Http response status code||
+|2|message|String|Yes|Request success|Information related to the response||
+|3|Data|JSONObject|Yes||Data||
+|3.1|foodName|String|Yes|NON-FAT GREEK YOGURT WITH PEACH ON THE BOTTOM, PEACH|Food Name||
+
+
+**Result Sample:**
+```
+{
+    "responseCode": 200,
+    "message": "Request success",
+    "data": "Food add to recipe successful"
+}
+```
+
+## Search Recipe
+
+**Description:** Search recipe by user ID
+
+**Address:** localhost:port/food/searchRecipe
+
+**Request Type:** POST
+
+**API Parameters:**
+
+|No|Name|Data Type|IsRequired|Sample|Description|Note|
+|---|---|---|---|---|---|---|
+|1|userId|Integer|Yes|1|User ID number||
+
+
+**Result:**
+
+Data Type: JSON
+
+|No|Name|Data Type|IsRequired|Sample|Description|Note|
+|---|---|---|---|---|---|---|
+|1|responseCode|Integer|Yes|200|Http response status code||
+|2|message|String|Yes|Request success|Information related to the response||
+|3|Data|JSONObject|Yes||Data||
+|3.1|Recipe|List|Yes||List of recipes|List in ascending order by recipe ID|
+|3.1.1|recipeId|Integer|Yes|1|Recipe ID||
+|3.1.2|recipeDescription|String|Yes|Morning Recipe|Text description to the recipe||
+|3.1.3|totalCalories|Double|Yes|33333333333333|Total calories of this recipe
+|3.1.4|foods|List|Yes||List of foods||
+|3.1.4.1|recipeId|Integer|Yes|5|Unique recipe ID to each food||
+|3.1.4.2|foodName|String|Yes|NON-FAT GREEK YOGURT WITH PEACH ON THE BOTTOM, PEACH|Food name||
+|3.1.4.3|caloriePerServing|Double|Yes|80.0|Energy per serving in calories||
+|3.1.4.4|servingSize|Double|Yes|150.0|Serving size of the food||
+|3.1.4.5|servingSizeUnit|String|Yes|g|Unit to measure the serving size||
+|3.1.4.6|amount|Double|Yes||Amount of food ||
+
+**Result Sample:**
+```
+{
+    "responseCode": 200,
+    "message": "Request success",
+    "data": [
+        {
+            "userDefinedRecipeId": 1,
+            "recipeDescription": "Morning",
+            "totalCalories": 53.33333333333333,
+            "foods": [
+                {
+                    "recipeId": 1,
+                    "foodName": "NON-FAT GREEK YOGURT WITH PEACH ON THE BOTTOM, PEACH",
+                    "caloriePerServing": 80.0,
+                    "servingSize": 150.0,
+                    "servingSizeUnit": "g",
+                    "amount": 100.0
+                }
+            ]
+        },
+        {
+            "userDefinedRecipeId": 2,
+            "recipeDescription": "Evening",
+            "totalCalories": 739.8064516129032,
+            "foods": [
+                {
+                    "recipeId": 2,
+                    "foodName": "NON-FAT GREEK YOGURT WITH PEACH ON THE BOTTOM, PEACH",
+                    "caloriePerServing": 80.0,
+                    "servingSize": 150.0,
+                    "servingSizeUnit": "g",
+                    "amount": 120.0
+                },
+                {
+                    "recipeId": 4,
+                    "foodName": "DARK CHOCOLATE SOFT BAKED COOKIES, DARK CHOCOLATE",
+                    "caloriePerServing": 419.0,
+                    "servingSize": 31.0,
+                    "servingSizeUnit": "g",
+                    "amount": 50.0
+                }
+            ]
+        },
+        {
+            "userDefinedRecipeId": 3,
+            "recipeDescription": "Noon",
+            "totalCalories": 80.0,
+            "foods": [
+                {
+                    "recipeId": 3,
+                    "foodName": "NON-FAT GREEK YOGURT WITH PEACH ON THE BOTTOM, PEACH",
+                    "caloriePerServing": 80.0,
+                    "servingSize": 150.0,
+                    "servingSizeUnit": "g",
+                    "amount": 150.0
+                }
+            ]
+        }
+    ]
+}
+```
+
+## Food Deletion
+
+~~Under Construction~~
+
+
+
+## Recipe Deletion
+~~Under Construction~~
 
 ## User Registration
 
