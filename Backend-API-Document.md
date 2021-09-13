@@ -37,7 +37,7 @@ Data Type: JSON
 }
 ```
 
-## Food Add
+## Recipe Insertion
 
 **Description:** Add food to recipe
 
