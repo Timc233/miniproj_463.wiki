@@ -165,7 +165,6 @@ Data Type: JSON
 |1|responseCode|Integer|Yes|200|Http response status code||
 |2|message|String|Yes|Request success|Information related to the response||
 |3|Data|JSONObject|Yes||Data||
-|3.1|foodName|String|Yes|NON-FAT GREEK YOGURT WITH PEACH ON THE BOTTOM, PEACH|Food Name||
 
 
 **Result Sample:**
