@@ -49,7 +49,7 @@ Data Type: JSON
 
 |No|Name|Data Type|IsRequired|Sample|Description|Note|
 |---|---|---|---|---|---|---|
-|1|usefoodIndex|Integer|Yes|1488014|Barcode or FDC ID of food||
+|1|foodIndex|Integer|Yes|1488014|Barcode or FDC ID of food||
 
 
 **Result:**
