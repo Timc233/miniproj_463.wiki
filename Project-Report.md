@@ -31,7 +31,15 @@ JAVA technologies:
 
 Frontend technologies:
 
-
+* json_serializable: ^4.1.0
+* json_annotation: ^4.0.0
+* image_picker: ^0.8.4
+* dio: ^4.0.0
+* flutter_barcode_scanner: ^2.0.0
+* carousel_slider: ^1.3.1
+* flutter_staggered_grid_view: ^0.4.0
+* flutter_swiper_null_safety: ^1.0.2
+* pie chart structure [source code](https://www.jianshu.com/p/df33f4595ce6)
 
 # Problems and Future Improvement
 
