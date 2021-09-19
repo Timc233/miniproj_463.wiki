@@ -2,6 +2,13 @@ Miniproj_463 is a project exploring REST API.
 
 The API used here is FoodData Central API from [FDC](https://fdc.nal.usda.gov/index.html).
 
+## Quick Links
+
+* [Project Report](Project-Report.md)
+* [Backend API Document](Backend-API-Document.md)
+* [Frontend Document](Frontend-Document.md)
+
+
 ## Install
 
 The project is separated by frontend and backend, which supports by Flutter and JAVA separately. 
