@@ -7,6 +7,7 @@ The API used here is FoodData Central API from [FDC](https://fdc.nal.usda.gov/in
 * [Project Report](https://github.com/Timc233/miniproj_463/wiki/Project-Report)
 * [Backend API Document](https://github.com/Timc233/miniproj_463/wiki/Backend-API-Document)
 * [Frontend Document](https://github.com/Timc233/miniproj_463/wiki/Frontend-Document)
+* [Video Instruction](https://drive.google.com/file/d/1J9sSbZeLXpz5ErUVwDuqORIe2ygHU9-B/view?usp=sharing) (Can only access with bu account)
 
 
 ## Install
