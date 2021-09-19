@@ -1,9 +1,42 @@
 # Introduction
+This project utilizes FDC APIs to provide barcode scan and personal recipe service.
+
+Main functions:
+
+* food search by barcode
+* food nutrients detail
+* personal recipe
+* recipe reccomendation
+* recipe total calories indication
 
 # Objective
 
+We aim to help users to have a healthy life style by providing detailed food information, including energy and nutrients. This helps track their daily calories intake and manage diets better.
 
-# Project Description
+
+# Project Technologies
+
+The app is separated by frontend and backend. Frontend is powered by cross-platform framework flutter. Backend is powered by JAVA and springboot framework. 
+
+Server technologies:
+
+* Amazon web service
+* MySQL database
+  
+JAVA technologies:
+
+* Springboot
+* Okhttp
+* Gson
+
+Frontend technologies:
+
 
 
 # Problems and Future Improvement
+
+1. Food detail search is slow and prone to fail. This can be improved by a better search mechanism and a more tolerant response time. 
+2. Current food information are all from FDC API, which may slows down the experience. If food informations are cached in our database, user experience can be improved a lot.
+3. UI can be updated to a more user-friendly one.
+4. User settings need to be finished for user actions.
+5. 
