@@ -13,6 +13,15 @@ Main functions:
 
 We aim to help users to have a healthy life style by providing detailed food information, including energy and nutrients. This helps track their daily calories intake and manage diets better.
 
+# Video Instruction
+
+Video instruction of the app can be accessd [here](https://drive.google.com/file/d/1J9sSbZeLXpz5ErUVwDuqORIe2ygHU9-B/view?usp=sharing) (This can only access by bu account)
+
+# Learning Process
+
+Wangyi: I've experienced some JAVA development before, but that's on someone else's work. It is new for me to fresh -start a whole springboot project. I figured it out by its official instructions. 
+
+Setting up a server on AWS and a MySQL database was easy. It took time but it was not diffcult. Most of my obstacles came from parsing json and making and receive http requests. I used two differnt ways of parsing json by Gson, parsing json object into a java object or parsing it to a json element. Both works in differnt senarios. Dealing with http requests is a hard one. I tried differnt dependencies including JAVA's http connection, Apache's httpclient and Spring's web client. The one I chose was okhttp. It was the most intuitive to work with and makes the least bugs in this project.  
 
 # Project Technologies
 
